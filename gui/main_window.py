@@ -4,12 +4,25 @@
 工具箱主窗口模块
 """
 import sys
+import os
 from PyQt6.QtWidgets import QMainWindow, QTabWidget, QApplication
 from PyQt6.QtGui import QIcon
 
 # 使用相对导入来加载工具的 UI 组件
 from tools.steam_downloader.widget import SteamDownloaderWidget
 # from tools.another_tool.widget import AnotherToolWidget # 未来可以取消这行注释来加载其他工具
+
+def resource_path(relative_path):
+    """
+    获取资源的绝对路径，无论是开发环境还是 PyInstaller 打包后都能适用。
+    """
+    try:
+        # PyInstaller 创建一个临时文件夹，并将路径存储在 _MEIPASS 中
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
 
 class MainWindow(QMainWindow):
     """
@@ -23,9 +36,9 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("我的 Python 工具箱")
         self.setGeometry(200, 200, 800, 700) # 设置窗口初始位置和大小 (x, y, width, height)
         
-        # 设置窗口图标 (你需要确保 `gui/icons/C.jpg` 这个文件存在)
+        # 设置窗口图标 (需要确保 `gui/icons/1.ico` 这个文件存在)
         # 建议使用 .ico 或 .png 格式的图标
-        icon_path = "gui/icons/C.jpg" 
+        icon_path = resource_path("gui/icons/1.ico")
         try:
             self.setWindowIcon(QIcon(icon_path))
         except Exception as e:

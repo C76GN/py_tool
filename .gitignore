@@ -17,6 +17,10 @@ env/
 # 日志文件
 *.log
 
+# 打包生成文件
+build/
+dist/
+
 # 其他文件
 repomix-output.md
 .repomixignore
